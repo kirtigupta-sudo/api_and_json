@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python APIs — Interactive Explainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #ffffff;
+  --bg2: #f6f8fa;
+  --bg3: #eaeef2;
+  --border: #d0d7de;
+  --border2: #e6eaed;
+  --accent: #0969da;
+  --accent-light: #dbeafe;
+  --green: #1a7f37;
+  --green-bg: #dafbe1;
+  --red: #cf222e;
+  --red-bg: #ffebe9;
+  --amber: #9a6700;
+  --amber-bg: #fff8c5;
+  --purple: #6639ba;
+  --purple-bg: #fbefff;
+  --text: #1f2328;
+  --text-muted: #656d76;
+  --text-dim: #afb8c1;
+  --mono: 'JetBrains Mono', monospace;
+  --radius: 8px;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px; display: flex; align-items: center; gap: 0;
+  overflow-x: auto; scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+.nav-brand {
+  font-family: var(--mono); font-size: 13px; font-weight: 700;
+  color: var(--text); white-space: nowrap; margin-right: 28px; padding: 14px 0;
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+nav a {
+  color: var(--text-muted); text-decoration: none; font-size: 13px;
+  padding: 14px 14px; white-space: nowrap;
+  border-bottom: 2px solid transparent; transition: color .15s, border-color .15s;
+}
+nav a:hover { color: var(--text); }
+nav a.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+
+/* HERO */
+.hero { max-width: 860px; margin: 0 auto; padding: 72px 40px 56px; }
+.hero-eyebrow {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px;
+}
+h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 700; letter-spacing: -.025em; line-height: 1.1; margin-bottom: 16px; }
+h1 code { font-family: var(--mono); color: var(--accent); font-size: .85em; background: var(--accent-light); padding: 2px 8px; border-radius: 5px; }
+.hero-sub { font-size: 16px; color: var(--text-muted); max-width: 560px; margin-bottom: 40px; }
+
+/* ROADMAP */
+.roadmap { display: flex; gap: 0; align-items: stretch; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.rm-step {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px 18px;
+  font-size: 13px; display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--text-muted); transition: all .15s;
+}
+.rm-step:hover { border-color: var(--accent); color: var(--accent); }
+.rm-step .rm-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent-light); color: var(--accent);
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.rm-step .rm-label { font-weight: 500; color: var(--text); }
+
+/* SECTIONS */
+.section { max-width: 860px; margin: 0 auto; padding: 64px 40px; border-top: 1px solid var(--border2); }
+.section-eyebrow {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+}
+.section h2 { font-size: clamp(22px, 3.5vw, 30px); font-weight: 700; letter-spacing: -.02em; margin-bottom: 12px; }
+.section .lead { font-size: 15px; color: var(--text-muted); max-width: 600px; margin-bottom: 32px; }
+
+/* CODE BLOCK */
+.code-block { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin: 20px 0; }
+.code-header {
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+  padding: 9px 14px; display: flex; align-items: center; justify-content: space-between;
+}
+.code-fname { font-family: var(--mono); font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+.dots { display: flex; gap: 5px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot-r { background: #ff5f57; } .dot-y { background: #febc2e; } .dot-g { background: #28c840; }
+.copy-btn {
+  font-family: var(--mono); font-size: 11px; color: var(--text-muted);
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  padding: 3px 9px; cursor: pointer; transition: all .15s;
+}
+.copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+.copy-btn.copied { color: var(--green); border-color: var(--green); }
+pre { padding: 18px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.7; background: #f6f8fa; }
+
+/* Syntax */
+.kw { color: #cf222e; } .fn { color: #6639ba; } .str { color: #0a3069; }
+.cmt { color: #8c959f; font-style: italic; } .num { color: #0550ae; }
+.var { color: #953800; } .op { color: #cf222e; } .cls { color: #953800; }
+.imp { color: #cf222e; } .key { color: #116329; } .punc { color: #1f2328; }
+
+/* CALLOUT */
+.callout { border-radius: var(--radius); padding: 14px 18px; margin: 20px 0; display: flex; gap: 10px; font-size: 14px; }
+.callout-info { background: #dbeafe; border-left: 3px solid var(--accent); }
+.callout-tip { background: var(--green-bg); border-left: 3px solid var(--green); }
+.callout-warn { background: var(--amber-bg); border-left: 3px solid var(--amber); }
+.callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.callout strong { color: var(--text); }
+
+/* CARDS */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+@media(max-width:640px) { .grid2,.grid3 { grid-template-columns: 1fr; } }
+.card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.card-title { font-weight: 600; margin-bottom: 6px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+/* METHOD BADGE */
+.mbadge {
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  padding: 2px 7px; border-radius: 4px; display: inline-block;
+}
+.mb-get { background: var(--green-bg); color: var(--green); }
+.mb-post { background: var(--amber-bg); color: var(--amber); }
+.mb-put { background: var(--purple-bg); color: var(--purple); }
+.mb-delete { background: var(--red-bg); color: var(--red); }
+
+/* STATUS GRID */
+.status-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 14px; margin: 24px 0; }
+.status-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; border-top: 3px solid transparent; transition: box-shadow .15s; }
+.status-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+.s2xx { border-top-color: var(--green); } .s3xx { border-top-color: var(--purple); }
+.s4xx { border-top-color: var(--red); } .s5xx { border-top-color: var(--amber); }
+.status-num { font-family: var(--mono); font-size: 20px; font-weight: 700; margin-bottom: 3px; }
+.s2xx .status-num { color: var(--green); } .s3xx .status-num { color: var(--purple); }
+.s4xx .status-num { color: var(--red); } .s5xx .status-num { color: var(--amber); }
+.status-name { font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+.status-desc { font-size: 13px; color: var(--text-muted); }
+
+/* PLAYGROUND */
+.playground { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin: 28px 0; }
+.pg-header {
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+  padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+.pg-title { font-family: var(--mono); font-size: 13px; font-weight: 700; }
+.pg-body { padding: 20px; }
+
+/* URL BAR */
+.url-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; }
+.method-sel {
+  font-family: var(--mono); font-size: 12px; font-weight: 700;
+  padding: 9px 12px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--bg2); color: var(--amber); cursor: pointer; min-width: 80px;
+}
+.url-input {
+  flex: 1; padding: 9px 13px; font-family: var(--mono); font-size: 13px;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--bg);
+  color: var(--text); outline: none; transition: border-color .15s;
+}
+.url-input:focus { border-color: var(--accent); }
+.send-btn {
+  padding: 9px 20px; border-radius: 6px; border: none;
+  background: var(--accent); color: #fff; font-weight: 600; font-size: 14px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.send-btn:hover { background: #0860ca; }
+.send-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* QUICK EXAMPLES */
+.eg-btn {
+  font-size: 12px; padding: 5px 12px; border-radius: 5px;
+  border: 1px solid var(--border); background: var(--bg2); color: var(--text-muted);
+  cursor: pointer; transition: all .15s; font-family: var(--mono);
+}
+.eg-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* TABS */
+.tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+.tab-btn { font-size: 13px; padding: 7px 14px; background: none; border: none; border-bottom: 2px solid transparent; color: var(--text-muted); cursor: pointer; transition: all .15s; }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab-panel { display: none; } .tab-panel.active { display: block; }
+.params-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.param-input {
+  padding: 7px 11px; font-family: var(--mono); font-size: 12px;
+  border: 1px solid var(--border); border-radius: 5px;
+  background: var(--bg2); color: var(--text); outline: none;
+}
+.param-input:focus { border-color: var(--accent); }
+textarea.body-input {
+  width: 100%; min-height: 90px; padding: 10px 12px;
+  font-family: var(--mono); font-size: 12px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg2); color: var(--text); resize: vertical; outline: none;
+}
+textarea.body-input:focus { border-color: var(--accent); }
+.label-xs { font-family: var(--mono); font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 7px; }
+
+/* NETWORK VIZ */
+.net-viz { display: flex; align-items: center; padding: 16px 0; margin: 14px 0; border-top: 1px solid var(--border2); border-bottom: 1px solid var(--border2); }
+.nv-node { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 70px; }
+.nv-icon {
+  width: 44px; height: 44px; border-radius: 8px; background: var(--bg2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-size: 18px; transition: all .25s;
+}
+.nv-icon.active { border-color: var(--accent); background: var(--accent-light); }
+.nv-icon.success { border-color: var(--green); background: var(--green-bg); }
+.nv-lbl { font-size: 11px; font-family: var(--mono); color: var(--text-muted); }
+.nv-pipe { flex: 1; height: 2px; background: var(--border); position: relative; min-width: 24px; }
+.nv-packet { position: absolute; top: -6px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); opacity: 0; }
+.nv-packet.ret { background: var(--green); }
+
+/* RESPONSE */
+.resp-panel { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-top: 14px; }
+.resp-header { padding: 9px 14px; background: var(--bg3); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.status-badge { font-family: var(--mono); font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 4px; }
+.sb-2xx { background: var(--green-bg); color: var(--green); }
+.sb-4xx { background: var(--red-bg); color: var(--red); }
+.sb-err { background: var(--amber-bg); color: var(--amber); }
+.resp-meta { font-family: var(--mono); font-size: 11px; color: var(--text-muted); }
+.resp-body { padding: 16px; font-family: var(--mono); font-size: 12px; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; word-break: break-all; min-height: 60px; }
+
+/* JSON Syntax */
+.jk { color: #116329; } .js { color: #0a3069; } .jn { color: #0550ae; } .jb { color: #cf222e; } .jnull { color: #8c959f; }
+
+/* JSON EXPLORER */
+.json-explorer { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin: 24px 0; }
+.je-header { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 11px 18px; display: flex; align-items: center; justify-content: space-between; }
+.je-body { padding: 18px; }
+.je-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.je-btn { font-family: var(--mono); font-size: 12px; padding: 5px 12px; border-radius: 5px; border: 1px solid var(--border); background: var(--bg2); color: var(--text-muted); cursor: pointer; transition: all .15s; }
+.je-btn.active, .je-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.key-input-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+.key-input {
+  flex: 1; padding: 7px 11px; font-family: var(--mono); font-size: 12px;
+  border: 1px solid var(--border); border-radius: 5px; background: var(--bg2); color: var(--text); outline: none;
+}
+.key-input:focus { border-color: var(--accent); }
+.run-btn { padding: 7px 16px; border-radius: 5px; border: none; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+.run-btn:hover { background: #0860ca; }
+.outbox { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-family: var(--mono); font-size: 12px; line-height: 1.6; min-height: 52px; white-space: pre-wrap; }
+
+/* INLINE CODE */
+ic { font-family: var(--mono); font-size: 13px; background: var(--bg2); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border); color: var(--text); }
+
+/* DIVIDER LABEL */
+.sub-head { font-size: 16px; font-weight: 600; margin: 32px 0 8px; }
+
+/* FOOTER */
+footer { border-top: 1px solid var(--border2); padding: 36px 40px; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--text-muted); }
+
+@keyframes slideUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.animate-in { animation: slideUp .25s ease; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
+.blink { animation: pulse .9s infinite; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand"><div class="nav-dot"></div>Python APIs</div>
+  <a href="#install">Installation</a>
+  <a href="#json-section">JSON</a>
+  <a href="#http-methods">HTTP Methods</a>
+  <a href="#making-requests">Making Requests</a>
+  <a href="#status-codes">Status Codes</a>
+  <a href="#playground">Playground</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="hero-eyebrow">Python · REST APIs · JSON</div>
+  <h1>Talking to the web<br>with <code>requests</code></h1>
+  <p class="hero-sub">APIs let your Python code fetch data from the internet, send data to servers, and integrate with any online service — all in a few lines.</p>
+
+  <div class="roadmap">
+    <a class="rm-step" href="#install"><span class="rm-num">1</span><span class="rm-label">Installation</span></a>
+    <a class="rm-step" href="#json-section"><span class="rm-num">2</span><span class="rm-label">JSON format</span></a>
+    <a class="rm-step" href="#http-methods"><span class="rm-num">3</span><span class="rm-label">HTTP Methods</span></a>
+    <a class="rm-step" href="#making-requests"><span class="rm-num">4</span><span class="rm-label">Making Requests</span></a>
+    <a class="rm-step" href="#status-codes"><span class="rm-num">5</span><span class="rm-label">Status Codes</span></a>
+    <a class="rm-step" href="#playground"><span class="rm-num">6</span><span class="rm-label">Live Playground</span></a>
+  </div>
+</div>
+
+<!-- ── 1. INSTALLATION ── -->
+<div class="section" id="install">
+  <div class="section-eyebrow">Step 01 — Setup</div>
+  <h2>Installing the <ic>requests</ic> library</h2>
+  <p class="lead">Python doesn't include HTTP support out of the box in a convenient form. The <ic>requests</ic> library makes it trivial. Install it once:</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-fname"><div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>terminal</div>
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    </div>
+    <pre>pip install requests</pre>
+  </div>
+
+  <p style="color:var(--text-muted);font-size:14px;">Then at the top of every Python file that makes HTTP requests:</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-fname"><div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>your_script.py</div>
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    </div>
+    <pre><span class="imp">import</span> <span class="var">requests</span>   <span class="cmt"># always at the top</span></pre>
+  </div>
+
+  <p class="sub-head">What does the <ic>requests</ic> library give you?</p>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-title">📡 <ic>requests.get()</ic></div>
+      <p>Fetch data from a URL. The most common thing you'll do.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">📤 <ic>requests.post()</ic></div>
+      <p>Send data to a server — like submitting a form.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">📦 <ic>response.json()</ic></div>
+      <p>Parse the response body as JSON into a Python dict automatically.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── 2. JSON ── -->
+<div class="section" id="json-section">
+  <div class="section-eyebrow">Step 02 — JSON</div>
+  <h2>The data format APIs use</h2>
+  <p class="lead">Before making any requests, you need to understand JSON — because that's what every API sends back to you. JSON looks almost exactly like a Python dictionary.</p>
+
+  <div class="callout callout-info">
+    <span class="callout-icon">🔑</span>
+    <div><strong>JSON (JavaScript Object Notation)</strong> is just a text format for representing structured data. It uses <ic>{ }</ic> for objects, <ic>[ ]</ic> for arrays, strings in double quotes, and <ic>true</ic>/<ic>false</ic>/<ic>null</ic> (lowercase). Python's <ic>json</ic> module converts between JSON text and Python objects.</div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-fname"><div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>json_basics.py</div>
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    </div>
+    <pre><span class="imp">import</span> <span class="var">json</span>
+
+<span class="cmt"># ── What JSON looks like (it's just a string) ──────────────────────────</span>
+<span class="var">json_string</span> <span class="op">=</span> <span class="str">'{"name": "Priya", "age": 25, "active": true, "score": null}'</span>
+
+<span class="cmt"># ── json.loads()  →  JSON string to Python dict ────────────────────────</span>
+<span class="var">data</span> <span class="op">=</span> <span class="var">json</span>.<span class="fn">loads</span>(<span class="var">json_string</span>)
+
+<span class="fn">print</span>(<span class="kw">type</span>(<span class="var">data</span>))           <span class="cmt"># &lt;class 'dict'&gt;</span>
+<span class="fn">print</span>(<span class="var">data</span>[<span class="str">"name"</span>])        <span class="cmt"># Priya</span>
+<span class="fn">print</span>(<span class="var">data</span>[<span class="str">"age"</span>] <span class="op">+</span> <span class="num">1</span>)   <span class="cmt"># 26  (it's an int now, not a string)</span>
+<span class="fn">print</span>(<span class="var">data</span>[<span class="str">"active"</span>])     <span class="cmt"># True  (JSON true  → Python True)</span>
+<span class="fn">print</span>(<span class="var">data</span>[<span class="str">"score"</span>])      <span class="cmt"># None  (JSON null  → Python None)</span>
+
+<span class="cmt"># ── json.dumps()  →  Python dict to JSON string ────────────────────────</span>
+<span class="var">user</span> <span class="op">=</span> {<span class="str">"name"</span><span class="punc">:</span> <span class="str">"Rohan"</span>, <span class="str">"score"</span><span class="punc">:</span> <span class="num">88</span>, <span class="str">"tags"</span><span class="punc">:</span> [<span class="str">"python"</span>, <span class="str">"api"</span>]}
+
+<span class="var">compact</span> <span class="op">=</span> <span class="var">json</span>.<span class="fn">dumps</span>(<span class="var">user</span>)              <span class="cmt"># one line</span>
+<span class="var">pretty</span>  <span class="op">=</span> <span class="var">json</span>.<span class="fn">dumps</span>(<span class="var">user</span>, <span class="var">indent</span><span class="op">=</span><span class="num">2</span>)   <span class="cmt"># readable</span>
+
+<span class="fn">print</span>(<span class="var">pretty</span>)
+<span class="cmt"># {
+#   "name": "Rohan",
+#   "score": 88,
+#   "tags": ["python", "api"]
+# }</span></pre>
+  </div>
+
+  <div class="callout callout-tip">
+    <span class="callout-icon">💡</span>
+    <div><strong>Memory trick: the "s" in loads/dumps means string.</strong> <ic>json.loads()</ic> = "load from string". <ic>json.dumps()</ic> = "dump to string". When reading/writing <em>files</em> you use <ic>json.load()</ic> and <ic>json.dump()</ic> (no "s").</div>
+  </div>
+
+  <p class="sub-head">JSON ↔ Python type mapping</p>
+  <div class="grid2">
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead>
+          <tr style="background:var(--bg3);">
+            <th style="padding:10px 16px;text-align:left;font-family:var(--mono);font-weight:600;color:var(--text-muted);font-size:11px;letter-spacing:.1em;">JSON</th>
+            <th style="padding:10px 16px;text-align:left;font-family:var(--mono);font-weight:600;color:var(--text-muted);font-size:11px;letter-spacing:.1em;">Python</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-top:1px solid var(--border2)"><td style="padding:9px 16px;font-family:var(--mono);color:var(--amber)">{ "key": val }</td><td style="padding:9px 16px;font-family:var(--mono);color:var(--accent)">dict</td></tr>
+          <tr style="border-top:1px solid var(--border2)"><td style="padding:9px 16px;font-family:var(--mono);color:var(--amber)">[ 1, 2, 3 ]</td><td style="padding:9px 16px;font-family:var(--mono);color:var(--accent)">list</td></tr>
+          <tr style="border-top:1px solid var(--border2)"><td style="padding:9px 16px;font-family:var(--mono);color:var(--amber)">"hello"</td><td style="padding:9px 16px;font-family:var(--mono);color:var(--accent)">str</td></tr>
+          <tr style="border-top:1px solid var(--border2)"><td style="padding:9px 16px;font-family:var(--mono);color:var(--amber)">42  /  3.14</td><td style="padding:9px 16px;font-family:var(--mono);color:var(--accent)">int  /  float</td></tr>
+          <tr style="border-top:1px solid var(--border2)"><td style="padding:9px 16px;font-family:var(--mono);color:var(--amber)">true  /  false</td><td style="padding:9px 16px;font-family:var(--mono);color:var(--accent)">True  /  False</td></tr>
+          <tr style="border-top:1px solid var(--border2)"><td style="padding:9px 16px;font-family:var(--mono);color:var(--amber)">null</td><td style="padding:9px 16px;font-family:var(--mono);color:var(--accent)">None</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="code-block" style="margin:0;">
+        <div class="code-header">
+          <div class="code-fname"><div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>nested_json.py</div>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cmt"># JSON can be nested</span>
+<span class="var">data</span> <span class="op">=</span> {
+  <span class="str">"user"</span><span class="punc">:</span> {
+    <span class="str">"name"</span><span class="punc">:</span> <span class="str">"Aisha"</span>,
+    <span class="str">"address"</span><span class="punc">:</span> {
+      <span class="str">"city"</span><span class="punc">:</span> <span class="str">"Mumbai"</span>
+    },
+    <span class="str">"skills"</span><span class="punc">:</span> [<span class="str">"Python"</span>, <span class="str">"SQL"</span>]
+  }
+}
+
+<span class="cmt"># Drill in with chained keys</span>
+<span class="var">data</span>[<span class="str">"user"</span>][<span class="str">"name"</span>]           <span class="cmt"># "Aisha"</span>
+<span class="var">data</span>[<span class="str">"user"</span>][<span class="str">"address"</span>][<span class="str">"city"</span>] <span class="cmt"># "Mumbai"</span>
+<span class="var">data</span>[<span class="str">"user"</span>][<span class="str">"skills"</span>][<span class="num">0</span>]      <span class="cmt"># "Python"</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <p class="sub-head">Reading and writing JSON files</p>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-fname"><div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>json_files.py</div>
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    </div>
+    <pre><span class="imp">import</span> <span class="var">json</span>
+
+<span class="cmt"># Write Python data → JSON file</span>
+<span class="var">users</span> <span class="op">=</span> [
+    {<span class="str">"id"</span><span class="punc">:</span> <span class="num">1</span>, <span class="str">"name"</span><span class="punc">:</span> <span class="str">"Alice"</span>, <span class="str">"city"</span><span class="punc">:</span> <span class="str">"Delhi"</span>},
+    {<span class="str">"id"</span><span class="punc">:</span> <span class="num">2</span>, <span class="str">"name"</span><span class="punc">:</span> <span class="str">"Bob"</span>,   <span class="str">"city"</span><span class="punc">:</span> <span class="str">"Chennai"</span>}
+]
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"users.json"</span>, <span class="str">"w"</span>) <span class="kw">as</span> <span class="var">f</span><span class="punc">:</span>
+    <span class="var">json</span>.<span class="fn">dump</span>(<span class="var">users</span>, <span class="var">f</span>, <span class="var">indent</span><span class="op">=</span><span class="num">2</span>)       <span class="cmt"># no "s" — writes to file object</span>
+
+<span class="cmt"># Read JSON file → Python data</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"users.json"</span>, <span class="str">"r"</span>) <span class="kw">as</span> <span class="var">f</span><span class="punc">:</span>
+    <span class="var">loaded</span> <span class="op">=</span> <span class="var">json</span>.<span class="fn">load</span>(<span class="var">f</span>)               <span class="cmt"># no "s" — reads from file object</span>
+
+<span class="fn">print</span>(<span class="var">loaded</span>[<span class="num">0</span>][<span class="str">"name"</span>])               <span class="cmt"># Alice</span></pre>
+  </div>
+
+  <!-- INTERACTIVE JSON EXPLORER -->
+  <p class="sub-head">Interactive JSON explorer</p>
+  <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px;">Pick a scenario, then type a key path and click Run to see what you get back.</p>
+
+  <div class="json-explorer">
+    <div class="je-header">
+      <span style="font-family:var(--mono);font-size:13px;font-weight:700;">Try accessing JSON data</span>
+      <span style="font-family:var(--mono);font-size:11px;color:var(--text-muted);">data[...] explorer</span>
+    </div>
+    <div class="je-body">
+      <div class="je-nav">
+        <button class="je-btn active" onclick="loadScenario('user')">👤 User</button>
+        <button class="je-btn" onclick="loadScenario('posts')">📝 Posts list</button>
+        <button class="je-btn" onclick="loadScenario('weather')">🌤 Weather</button>
+        <button class="je-btn" onclick="loadScenario('nested')">🪆 Nested</button>
+      </div>
+      <div class="grid2" style="gap:14px;">
+        <div>
+          <div class="label-xs">JSON response (what API returns)</div>
+          <div class="outbox" id="je-raw" style="min-height:140px;"></div>
+        </div>
+        <div>
+          <div class="label-xs">Example access patterns</div>
+          <div class="outbox" id="je-code" style="min-height:140px;color:var(--text-muted);font-size:12px;"></div>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <div class="label-xs">Try it — type an access path</div>
+        <div class="key-input-row">
+          <code style="font-family:var(--mono);font-size:13px;color:var(--accent);flex-shrink:0;">data</code>
+          <input class="key-input" id="je-key" placeholder='["name"]  or  [0]["title"]  or  ["address"]["city"]' />
+          <button class="run-btn" onclick="runJeAccess()">▶ Run</button>
+        </div>
+        <div class="label-xs">Result</div>
+        <div class="outbox" id="je-output" style="color:var(--text-muted);">Enter a path above and click Run…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 3. HTTP METHODS ── -->
+<div class="section" id="http-methods">
+  <div class="section-eyebrow">Step 03 — HTTP Methods</div>
+  <h2>Verbs of the web</h2>
+  <p class="lead">Every request to an API uses an HTTP method — a verb that tells the server what you want to <em>do</em>. The four most common ones:</p>
+
+  <div class="grid2">
+    <div class="card" style="border-top:3px solid var(--green);">
+      <div class="card-title"><span class="mbadge mb-get">GET</span> Read data</div>
+      <p>Retrieve information from the server. Nothing on the server changes. Like searching Google — you're just reading.</p>
+    </div>
+    <div class="card" style="border-top:3px solid var(--amber);">
+      <div class="card-title"><span class="mbadge mb-post">POST</span> Create data</div>
+      <p>Send new data to the server to create something. Like filling out a sign-up form — a new record is created.</p>
+    </div>
+    <div class="card" style="border-top:3px solid var(--purple);">
+      <div class="card-title"><span class="mbadge mb-put">PUT</span> Update data</div>
+      <p>Replace an existing resource entirely. Like saving an edited profile — all fields get overwritten.</p>
+    </div>
+    <div class="card" style="border-top:3px solid var(--red);">
+      <div class="card-title"><span class="mbadge mb-delete">DELETE</span> Remove data</div>
+      <p>Delete a resource from the server. Like deleting a post — it's gone.</p>
+    </div>
+  </div>
+
+  <div class="callout callout-info" style="margin-top:24px;">
+    <span class="callout-icon">📌</span>
+    <div>In real projects you'll use <strong>GET</strong> and <strong>POST</strong> the most. GET for fetching data, POST for sending data. The examples throughout this guide use a free test API: <ic>jsonplaceholder.typicode.com</ic> — it accepts real requests and returns realistic fake data.</div>
+  </div>
+</div>
+
+<!-- ── 4. MAKING REQUESTS ── -->
+<div class="section" id="making-requests">
+  <div class="section-eyebrow">Step 04 — Making Requests</div>
+  <h2>Sending requests from Python</h2>
+  <p class="lead">Now that you know what JSON is and what the HTTP methods mean, here's how to actually make requests using the <ic>requests</ic> library.</p>
+
+  <!-- GET -->
+  <p class="sub-head"><span class="mbadge mb-get">GET</span> &nbsp;requests.get()</p>
+  <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px;">The simplest request. Give it a URL, get back a response object. Call <ic>.json()</ic> on the response to parse the body into Python.</p>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-fname"><div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>first_get_request.py</div>
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    </div>
+    <pre><span class="imp">import</span> <span class="var">requests</span>
+
+<span class="cmt"># Make the request</span>
+<span class="var">response</span> <span class="op">=</span> <span class="var">requests</span>.<span class="fn">get</span>(<span class="str">"https://jsonplaceholder.typicode.com/posts/1"</span>)
+
+<span class="cmt"># The response object holds everything the server sent back</span>
+<span class="fn">print</span>(<span class="var">response</span>.<span class="var">status_code</span>)  <span class="cmt"># 200  (means OK)</span>
+<span class="fn">print</span>(<span class="var">response</span>.<span class="var">text</span>)         <span class="cmt"># raw JSON string the server returned</span>
+<span class="fn">print</span>(<span class="var">response</span>.<span class="fn">json</span>())        <span class="cmt"># parsed into Python dict (calls json.loads internally)</span>
+
+<span class="cmt"># Once it's a dict, access it normally</span>
+<span class="var">data</span> <span class="op">=</span> <span class="var">response</span>.<span class="fn">json</span>()
+<span class="fn">print</span>(<span class="var">data</span>[<span class="str">"title"</span>])           <span class="cmt"># the post title</span>
+<span class="fn">print</span>(<span class="var">data</span>[<span class="str">"userId"</span>])          <span class="cmt"># 1</span></pre>
+  </div>
+
+  <!-- params -->
+  <p class="sub-head">Query parameters with <ic>params=</ic></p>
+  <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px;">Query parameters filter or configure the data you get back. Pass them as a dict — <ic>requests</ic> appends them to the URL correctly.</p>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-fname"><div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>get_with_params.py</div>
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    </div>
+    <pre><span class="imp">import</span> <span class="var">requests</span>
+
+<span class="var">url</span>    <span class="op">=</span> <span class="str">"https://jsonplaceholder.typicode.com/posts"</span>
+<span class="var">params</span> <span class="op">=</span> {
+    <span class="str">"userId"</span><span class="punc">:</span> <span class="num">1</span>,    <span class="cmt"># only posts by user 1</span>
+    <span class="str">"_limit"</span><span class="punc">:</span>  <span class="num">3</span>    <span class="cmt"># only 3 results</span>
+}
+
+<span class="var">response</span> <span class="op">=</span> <span class="var">requests</span>.<span class="fn">get</span>(<span class="var">url</span>, <span class="var">params</span><span class="op">=</span><span class="var">params</span>)
+
+<span class="cmt"># See the URL requests actually sent</span>
+<span class="fn">print</span>(<span class="var">response</span>.<span class="var">url</span>)
+<span class="cmt"># → https://jsonplaceholder.typicode.com/posts?userId=1&_limit=3</span>
+
+<span class="var">posts</span> <span class="op">=</span> <span class="var">response</span>.<span class="fn">json</span>()    <span class="cmt"># list of 3 post dicts</span>
+<span class="fn">print</span>(<span class="fn">len</span>(<span class="var">posts</span>))           <span class="cmt"># 3</span>
+<span class="kw">for</span> <span class="var">post</span> <span class="kw">in</span> <span class="var">posts</span><span class="punc">:</span>
+    <span class="fn">print</span>(<span class="var">post</span>[<span class="str">"title"</span>])</pre>
+  </div>
+
+  <!-- headers -->
+  <p class="sub-head">Headers with <ic>headers=</ic></p>
+  <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px;">Headers carry metadata alongside your request — most commonly an API key for authentication, or a content-type declaration.</p>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-fname"><div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>using_headers.py</div>
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    </div>
+    <pre><span class="imp">import</span> <span class="var">requests</span>
+
+<span class="var">headers</span> <span class="op">=</span> {
+    <span class="str">"Authorization"</span><span class="punc">:</span> <span class="str">"Bearer YOUR_API_KEY"</span>,  <span class="cmt"># most APIs need this</span>
+    <span class="str">"Accept"</span><span class="punc">:</span>         <span class="str">"application/json"</span>,      <span class="cmt"># tell server you want JSON back</span>
+}
+
+<span class="var">response</span> <span class="op">=</span> <span class="var">requests</span>.<span class="fn">get</span>(<span class="str">"https://api.example.com/data"</span>, <span class="var">headers</span><span class="op">=</span><span class="var">headers</span>)
+
+<span class="cmt"># You can also read the headers the server sent back</span>
+<span class="fn">print</span>(<span class="var">response</span>.<span class="var">headers</span>[<span class="str">"Content-Type"</span>])
+<span class="cmt"># → application/json; charset=utf-8</span></pre>
+  </div>
+
+  <!-- POST -->
+  <p class="sub-head"><span class="mbadge mb-post">POST</span> &nbsp;requests.post() with a JSON body</p>
+  <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px;">Use <ic>json=</ic> to send a Python dict as the request body. <ic>requests</ic> serializes it and sets the <ic>Content-Type</ic> header automatically.</p>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-fname"><div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>post_request.py</div>
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    </div>
+    <pre><span class="imp">import</span> <span class="var">requests</span>
+
+<span class="var">new_post</span> <span class="op">=</span> {
+    <span class="str">"title"</span><span class="punc">:</span>  <span class="str">"Learning APIs"</span>,
+    <span class="str">"body"</span><span class="punc">:</span>   <span class="str">"APIs are very useful."</span>,
+    <span class="str">"userId"</span><span class="punc">:</span> <span class="num">1</span>
+}
+
+<span class="var">response</span> <span class="op">=</span> <span class="var">requests</span>.<span class="fn">post</span>(
+    <span class="str">"https://jsonplaceholder.typicode.com/posts"</span>,
+    <span class="var">json</span><span class="op">=</span><span class="var">new_post</span>        <span class="cmt"># dict → JSON body, Content-Type set automatically</span>
+)
+
+<span class="fn">print</span>(<span class="var">response</span>.<span class="var">status_code</span>)   <span class="cmt"># 201 — Created (not 200)</span>
+<span class="fn">print</span>(<span class="var">response</span>.<span class="fn">json</span>())
+<span class="cmt"># → {'id': 101, 'title': 'Learning APIs', 'body': '...', 'userId': 1}</span></pre>
+  </div>
+
+  <!-- FULL EXAMPLE -->
+  <p class="sub-head">Putting it all together</p>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-fname"><div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>complete_example.py</div>
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    </div>
+    <pre><span class="imp">import</span> <span class="var">requests</span>
+<span class="imp">import</span> <span class="var">json</span>
+
+<span class="kw">def</span> <span class="fn">get_user_posts</span>(<span class="var">user_id</span>, <span class="var">limit</span><span class="op">=</span><span class="num">5</span>):
+    <span class="var">url</span>     <span class="op">=</span> <span class="str">"https://jsonplaceholder.typicode.com/posts"</span>
+    <span class="var">params</span>  <span class="op">=</span> {<span class="str">"userId"</span><span class="punc">:</span> <span class="var">user_id</span>, <span class="str">"_limit"</span><span class="punc">:</span> <span class="var">limit</span>}
+    <span class="var">headers</span> <span class="op">=</span> {<span class="str">"Accept"</span><span class="punc">:</span> <span class="str">"application/json"</span>}
+
+    <span class="kw">try</span>:
+        <span class="var">response</span> <span class="op">=</span> <span class="var">requests</span>.<span class="fn">get</span>(<span class="var">url</span>, <span class="var">params</span><span class="op">=</span><span class="var">params</span>, <span class="var">headers</span><span class="op">=</span><span class="var">headers</span>, <span class="var">timeout</span><span class="op">=</span><span class="num">5</span>)
+        <span class="var">response</span>.<span class="fn">raise_for_status</span>()     <span class="cmt"># raises exception for 4xx/5xx</span>
+        <span class="kw">return</span> <span class="var">response</span>.<span class="fn">json</span>()
+
+    <span class="kw">except</span> <span class="cls">requests</span>.<span class="cls">exceptions</span>.<span class="cls">Timeout</span>:
+        <span class="fn">print</span>(<span class="str">"Request timed out"</span>)
+    <span class="kw">except</span> <span class="cls">requests</span>.<span class="cls">exceptions</span>.<span class="cls">ConnectionError</span>:
+        <span class="fn">print</span>(<span class="str">"No internet connection"</span>)
+    <span class="kw">except</span> <span class="cls">requests</span>.<span class="cls">exceptions</span>.<span class="cls">HTTPError</span> <span class="kw">as</span> <span class="var">e</span>:
+        <span class="fn">print</span>(<span class="fn">f</span><span class="str">"HTTP error: {e}"</span>)
+    <span class="kw">return</span> <span class="kw">None</span>
+
+
+<span class="var">posts</span> <span class="op">=</span> <span class="fn">get_user_posts</span>(<span class="var">user_id</span><span class="op">=</span><span class="num">1</span>, <span class="var">limit</span><span class="op">=</span><span class="num">3</span>)
+<span class="kw">if</span> <span class="var">posts</span>:
+    <span class="cmt"># Save to file so you can inspect it later</span>
+    <span class="kw">with</span> <span class="fn">open</span>(<span class="str">"posts.json"</span>, <span class="str">"w"</span>) <span class="kw">as</span> <span class="var">f</span>:
+        <span class="var">json</span>.<span class="fn">dump</span>(<span class="var">posts</span>, <span class="var">f</span>, <span class="var">indent</span><span class="op">=</span><span class="num">2</span>)
+    <span class="kw">for</span> <span class="var">post</span> <span class="kw">in</span> <span class="var">posts</span>:
+        <span class="fn">print</span>(<span class="var">post</span>[<span class="str">"title"</span>])</pre>
+  </div>
+</div>
+
+<!-- ── 5. STATUS CODES ── -->
+<div class="section" id="status-codes">
+  <div class="section-eyebrow">Step 05 — Status Codes</div>
+  <h2>What did the server say?</h2>
+  <p class="lead">Every response includes a 3-digit status code. <ic>response.status_code</ic> gives you this number. The first digit tells you the category.</p>
+
+  <div class="status-grid">
+    <div class="status-card s2xx">
+      <div class="status-num">200</div>
+      <div class="status-name">OK</div>
+      <div class="status-desc">Everything worked. Standard success for GET requests.</div>
+    </div>
+    <div class="status-card s2xx">
+      <div class="status-num">201</div>
+      <div class="status-name">Created</div>
+      <div class="status-desc">Something was created. The expected response to a POST.</div>
+    </div>
+    <div class="status-card s2xx">
+      <div class="status-num">204</div>
+      <div class="status-name">No Content</div>
+      <div class="status-desc">Success but nothing to return. Common for DELETE.</div>
+    </div>
+    <div class="status-card s3xx">
+      <div class="status-num">301</div>
+      <div class="status-name">Moved Permanently</div>
+      <div class="status-desc">The URL changed. <ic>requests</ic> follows redirects automatically.</div>
+    </div>
+    <div class="status-card s4xx">
+      <div class="status-num">400</div>
+      <div class="status-name">Bad Request</div>
+      <div class="status-desc">Your request was malformed — missing field, wrong format, etc.</div>
+    </div>
+    <div class="status-card s4xx">
+      <div class="status-num">401</div>
+      <div class="status-name">Unauthorized</div>
+      <div class="status-desc">No valid API key provided. Check your <ic>Authorization</ic> header.</div>
+    </div>
+    <div class="status-card s4xx">
+      <div class="status-num">403</div>
+      <div class="status-name">Forbidden</div>
+      <div class="status-desc">Authenticated, but not allowed to access this resource.</div>
+    </div>
+    <div class="status-card s4xx">
+      <div class="status-num">404</div>
+      <div class="status-name">Not Found</div>
+      <div class="status-desc">Nothing exists at that URL. Check the endpoint path.</div>
+    </div>
+    <div class="status-card s4xx">
+      <div class="status-num">429</div>
+      <div class="status-name">Too Many Requests</div>
+      <div class="status-desc">Rate limited — you're calling the API too fast.</div>
+    </div>
+    <div class="status-card s5xx">
+      <div class="status-num">500</div>
+      <div class="status-name">Internal Server Error</div>
+      <div class="status-desc">The server crashed. Not your fault — bug on their side.</div>
+    </div>
+    <div class="status-card s5xx">
+      <div class="status-num">503</div>
+      <div class="status-name">Service Unavailable</div>
+      <div class="status-desc">Server is down or overloaded. Try again later.</div>
+    </div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-fname"><div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>handle_status_codes.py</div>
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    </div>
+    <pre><span class="imp">import</span> <span class="var">requests</span>
+
+<span class="var">response</span> <span class="op">=</span> <span class="var">requests</span>.<span class="fn">get</span>(<span class="str">"https://jsonplaceholder.typicode.com/posts/1"</span>)
+
+<span class="cmt"># Check manually</span>
+<span class="kw">if</span> <span class="var">response</span>.<span class="var">status_code</span> <span class="op">==</span> <span class="num">200</span>:
+    <span class="var">data</span> <span class="op">=</span> <span class="var">response</span>.<span class="fn">json</span>()
+    <span class="fn">print</span>(<span class="str">"Success:"</span>, <span class="var">data</span>[<span class="str">"title"</span>])
+<span class="kw">elif</span> <span class="var">response</span>.<span class="var">status_code</span> <span class="op">==</span> <span class="num">404</span>:
+    <span class="fn">print</span>(<span class="str">"Not found"</span>)
+<span class="kw">elif</span> <span class="var">response</span>.<span class="var">status_code</span> <span class="op">==</span> <span class="num">401</span>:
+    <span class="fn">print</span>(<span class="str">"Need to authenticate"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="fn">f</span><span class="str">"Error: {response.status_code}"</span>)
+
+<span class="cmt"># Or use raise_for_status() — raises an exception on any 4xx or 5xx</span>
+<span class="kw">try</span>:
+    <span class="var">response</span>.<span class="fn">raise_for_status</span>()
+    <span class="var">data</span> <span class="op">=</span> <span class="var">response</span>.<span class="fn">json</span>()
+<span class="kw">except</span> <span class="cls">requests</span>.<span class="cls">exceptions</span>.<span class="cls">HTTPError</span> <span class="kw">as</span> <span class="var">e</span>:
+    <span class="fn">print</span>(<span class="fn">f</span><span class="str">"Failed: {e}"</span>)</pre>
+  </div>
+
+  <!-- QUICK REFERENCE -->
+  <p class="sub-head">Quick reference</p>
+  <div class="grid2">
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead><tr style="background:var(--bg3);"><th style="padding:9px 14px;text-align:left;font-family:var(--mono);font-size:11px;color:var(--text-muted);">response.attribute</th><th style="padding:9px 14px;text-align:left;font-family:var(--mono);font-size:11px;color:var(--text-muted);">what it gives you</th></tr></thead>
+        <tbody>
+          <tr style="border-top:1px solid var(--border2)"><td style="padding:8px 14px;font-family:var(--mono);color:var(--accent)">.status_code</td><td style="padding:8px 14px;color:var(--text-muted);">200, 404, 500…</td></tr>
+          <tr style="border-top:1px solid var(--border2)"><td style="padding:8px 14px;font-family:var(--mono);color:var(--accent)">.json()</td><td style="padding:8px 14px;color:var(--text-muted);">Parsed Python dict / list</td></tr>
+          <tr style="border-top:1px solid var(--border2)"><td style="padding:8px 14px;font-family:var(--mono);color:var(--accent)">.text</td><td style="padding:8px 14px;color:var(--text-muted);">Raw response as a string</td></tr>
+          <tr style="border-top:1px solid var(--border2)"><td style="padding:8px 14px;font-family:var(--mono);color:var(--accent)">.headers</td><td style="padding:8px 14px;color:var(--text-muted);">Response headers dict</td></tr>
+          <tr style="border-top:1px solid var(--border2)"><td style="padding:8px 14px;font-family:var(--mono);color:var(--accent)">.url</td><td style="padding:8px 14px;color:var(--text-muted);">Final URL (after redirects)</td></tr>
+          <tr style="border-top:1px solid var(--border2)"><td style="padding:8px 14px;font-family:var(--mono);color:var(--accent)">.raise_for_status()</td><td style="padding:8px 14px;color:var(--text-muted);">Raises exception on errors</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead><tr style="background:var(--bg3);"><th style="padding:9px 14px;text-align:left;font-family:var(--mono);font-size:11px;color:var(--text-muted);">json module</th><th style="padding:9px 14px;text-align:left;font-family:var(--mono);font-size:11px;color:var(--text-muted);">what it does</th></tr></thead>
+        <tbody>
+          <tr style="border-top:1px solid var(--border2)"><td style="padding:8px 14px;font-family:var(--mono);color:var(--accent)">json.loads(s)</td><td style="padding:8px 14px;color:var(--text-muted);">JSON string → Python</td></tr>
+          <tr style="border-top:1px solid var(--border2)"><td style="padding:8px 14px;font-family:var(--mono);color:var(--accent)">json.dumps(obj)</td><td style="padding:8px 14px;color:var(--text-muted);">Python → JSON string</td></tr>
+          <tr style="border-top:1px solid var(--border2)"><td style="padding:8px 14px;font-family:var(--mono);color:var(--accent)">json.dumps(obj, indent=2)</td><td style="padding:8px 14px;color:var(--text-muted);">Pretty-printed JSON</td></tr>
+          <tr style="border-top:1px solid var(--border2)"><td style="padding:8px 14px;font-family:var(--mono);color:var(--accent)">json.load(file)</td><td style="padding:8px 14px;color:var(--text-muted);">Read JSON from file</td></tr>
+          <tr style="border-top:1px solid var(--border2)"><td style="padding:8px 14px;font-family:var(--mono);color:var(--accent)">json.dump(obj, file)</td><td style="padding:8px 14px;color:var(--text-muted);">Write Python to JSON file</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ── 6. PLAYGROUND ── -->
+<div class="section" id="playground">
+  <div class="section-eyebrow">Step 06 — Live Playground</div>
+  <h2>Make real requests</h2>
+  <p class="lead">Fire actual HTTP requests to a public test API and see the response — status code, timing, JSON body, and the Python code that corresponds to what you just sent.</p>
+
+  <div class="playground">
+    <div class="pg-header">
+      <div class="pg-title">API Request Playground</div>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--text-muted);">jsonplaceholder.typicode.com</div>
+    </div>
+    <div class="pg-body">
+      <!-- QUICK EXAMPLES -->
+      <div style="margin-bottom:16px;">
+        <div class="label-xs">Examples</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="eg-btn" onclick="loadEx('get-single')"><span class="mbadge mb-get">GET</span> Single post</button>
+          <button class="eg-btn" onclick="loadEx('get-list')"><span class="mbadge mb-get">GET</span> Posts list</button>
+          <button class="eg-btn" onclick="loadEx('get-params')"><span class="mbadge mb-get">GET</span> With params</button>
+          <button class="eg-btn" onclick="loadEx('get-users')"><span class="mbadge mb-get">GET</span> Users</button>
+          <button class="eg-btn" onclick="loadEx('post-new')"><span class="mbadge mb-post">POST</span> Create post</button>
+          <button class="eg-btn" onclick="loadEx('get-404')"><span class="mbadge mb-get">GET</span> 404 error</button>
+        </div>
+      </div>
+
+      <!-- URL BAR -->
+      <div class="url-bar">
+        <select class="method-sel" id="pg-method" onchange="onMethodChange()">
+          <option value="GET">GET</option>
+          <option value="POST">POST</option>
+        </select>
+        <input class="url-input" id="pg-url" value="https://jsonplaceholder.typicode.com/posts/1" />
+        <button class="send-btn" id="send-btn" onclick="sendRequest()">▶ Send</button>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'t-params')">Params</button>
+        <button class="tab-btn" onclick="switchTab(this,'t-headers')">Headers</button>
+        <button class="tab-btn" id="body-tab-btn" onclick="switchTab(this,'t-body')">Body</button>
+      </div>
+
+      <div class="tab-panel active" id="t-params">
+        <div class="label-xs">Query parameters</div>
+        <div class="params-grid" id="params-rows">
+          <input class="param-input pk" placeholder="key" />
+          <input class="param-input pv" placeholder="value" />
+          <input class="param-input pk" placeholder="key" />
+          <input class="param-input pv" placeholder="value" />
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);">These are appended to the URL as <ic>?key=value&key2=value2</ic></p>
+      </div>
+      <div class="tab-panel" id="t-headers">
+        <div class="label-xs">Request headers</div>
+        <div class="params-grid">
+          <input class="param-input hk" value="Content-Type" />
+          <input class="param-input hv" value="application/json" />
+          <input class="param-input hk" placeholder="Authorization" />
+          <input class="param-input hv" placeholder="Bearer your-token" />
+        </div>
+      </div>
+      <div class="tab-panel" id="t-body">
+        <div class="label-xs">Request body (JSON)</div>
+        <textarea class="body-input" id="pg-body" placeholder='{"title": "Hello", "body": "World", "userId": 1}'></textarea>
+      </div>
+
+      <!-- NETWORK ANIMATION -->
+      <div class="net-viz" id="net-viz" style="display:none;">
+        <div class="nv-node"><div class="nv-icon" id="nv-you">💻</div><div class="nv-lbl">Your code</div></div>
+        <div class="nv-pipe" id="np1"><div class="nv-packet" id="pk1"></div></div>
+        <div class="nv-node"><div class="nv-icon" id="nv-net">🌐</div><div class="nv-lbl">Internet</div></div>
+        <div class="nv-pipe" id="np2"><div class="nv-packet" id="pk2"></div></div>
+        <div class="nv-node"><div class="nv-icon" id="nv-srv">🖥️</div><div class="nv-lbl">Server</div></div>
+        <div class="nv-pipe" id="np3"><div class="nv-packet ret" id="pk3"></div></div>
+        <div class="nv-node"><div class="nv-icon" id="nv-resp">📦</div><div class="nv-lbl">Response</div></div>
+      </div>
+
+      <!-- RESPONSE AREA -->
+      <div id="resp-area" style="display:none;">
+        <div class="resp-panel animate-in">
+          <div class="resp-header">
+            <span class="status-badge" id="resp-badge"></span>
+            <span class="resp-meta" id="resp-time"></span>
+            <span class="resp-meta" id="resp-size"></span>
+          </div>
+          <div class="resp-body" id="resp-body"></div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <div class="label-xs">Python code for this request</div>
+          <div class="code-block" style="margin-top:8px;">
+            <div class="code-header">
+              <div class="code-fname"><div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>generated.py</div>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre id="gen-code" style="color:var(--text-muted);">Run a request to see the code…</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Python APIs Interactive Explainer · Uses <a href="https://jsonplaceholder.typicode.com" style="color:var(--accent);text-decoration:none;">jsonplaceholder.typicode.com</a> for live demos
+</footer>
+
+<script>
+// ── COPY ──────────────────────────────────────────────────────────────
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(() => {
+    btn.textContent = 'Copied!'; btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1800);
+  });
+}
+
+// ── NAV ──────────────────────────────────────────────────────────────
+const navIds = ['install','json-section','http-methods','making-requests','status-codes','playground'];
+function updateNav() {
+  const y = window.scrollY + 90; let cur = navIds[0];
+  for (const id of navIds) { const el = document.getElementById(id); if (el && el.offsetTop <= y) cur = id; }
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+}
+window.addEventListener('scroll', updateNav);
+
+// ── TABS ─────────────────────────────────────────────────────────────
+function switchTab(btn, id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+// ── EXAMPLES ─────────────────────────────────────────────────────────
+const exs = {
+  'get-single': { m:'GET',  url:'https://jsonplaceholder.typicode.com/posts/1',     params:{}, body:'' },
+  'get-list':   { m:'GET',  url:'https://jsonplaceholder.typicode.com/posts',        params:{_limit:'5'}, body:'' },
+  'get-params': { m:'GET',  url:'https://jsonplaceholder.typicode.com/posts',        params:{userId:'1',_limit:'3'}, body:'' },
+  'get-users':  { m:'GET',  url:'https://jsonplaceholder.typicode.com/users',        params:{_limit:'3'}, body:'' },
+  'post-new':   { m:'POST', url:'https://jsonplaceholder.typicode.com/posts',        params:{}, body:'{\n  "title": "My Post",\n  "body": "Hello World",\n  "userId": 1\n}' },
+  'get-404':    { m:'GET',  url:'https://jsonplaceholder.typicode.com/posts/99999',  params:{}, body:'' },
+};
+
+function loadEx(key) {
+  const ex = exs[key];
+  document.getElementById('pg-method').value = ex.m;
+  document.getElementById('pg-url').value = ex.url;
+  document.getElementById('pg-body').value = ex.body;
+  const pks = [...document.querySelectorAll('.pk')];
+  const pvs = [...document.querySelectorAll('.pv')];
+  const ents = Object.entries(ex.params);
+  pks.forEach((pk,i) => { pk.value = ents[i] ? ents[i][0] : ''; });
+  pvs.forEach((pv,i) => { pv.value = ents[i] ? ents[i][1] : ''; });
+  if (ex.m === 'POST') {
+    document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active',i===2));
+    document.querySelectorAll('.tab-panel').forEach((p,i) => p.classList.toggle('active',i===2));
+  } else {
+    document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active',i===0));
+    document.querySelectorAll('.tab-panel').forEach((p,i) => p.classList.toggle('active',i===0));
+  }
+  onMethodChange();
+}
+
+function onMethodChange() {
+  const m = document.getElementById('pg-method').value;
+  document.getElementById('body-tab-btn').style.opacity = m === 'POST' ? '1' : '.4';
+}
+
+function buildReqUrl() {
+  let url = document.getElementById('pg-url').value.trim();
+  const pks = [...document.querySelectorAll('.pk')].map(e => e.value.trim());
+  const pvs = [...document.querySelectorAll('.pv')].map(e => e.value.trim());
+  const pairs = pks.map((k,i) => k && pvs[i] ? encodeURIComponent(k)+'='+encodeURIComponent(pvs[i]) : null).filter(Boolean);
+  return pairs.length ? url + '?' + pairs.join('&') : url;
+}
+
+function buildHeaders() {
+  const hks = [...document.querySelectorAll('.hk')].map(e => e.value.trim());
+  const hvs = [...document.querySelectorAll('.hv')].map(e => e.value.trim());
+  const h = {};
+  hks.forEach((k,i) => { if (k && hvs[i]) h[k] = hvs[i]; });
+  return h;
+}
+
+const delay = ms => new Promise(r => setTimeout(r, ms));
+
+async function animateNet() {
+  const nodes = ['nv-you','nv-net','nv-srv','nv-resp'];
+  nodes.forEach(id => { const el=document.getElementById(id); el.classList.remove('active','success'); });
+  document.getElementById('nv-you').classList.add('active');
+  await delay(180);
+  for (let i = 0; i < 2; i++) {
+    const pkt = document.getElementById(['pk1','pk2'][i]);
+    const pipe = document.getElementById(['np1','np2'][i]);
+    const w = pipe.offsetWidth;
+    pkt.style.transition = 'none'; pkt.style.left = '0'; pkt.style.opacity = '1';
+    await delay(20);
+    pkt.style.transition = 'left 300ms ease';
+    pkt.style.left = (w - 14) + 'px';
+    await delay(320); pkt.style.opacity = '0';
+    document.getElementById(nodes[i+1]).classList.add('active');
+    await delay(60);
+  }
+  document.getElementById('nv-srv').classList.add('success');
+  await delay(180);
+  const pk3 = document.getElementById('pk3');
+  const np3 = document.getElementById('np3');
+  const w3 = np3.offsetWidth;
+  pk3.style.transition = 'none'; pk3.style.left = (w3-14)+'px'; pk3.style.opacity = '1';
+  await delay(20);
+  pk3.style.transition = 'left 300ms ease'; pk3.style.left = '0';
+  await delay(320); pk3.style.opacity = '0';
+  document.getElementById('nv-resp').classList.add('success');
+}
+
+async function sendRequest() {
+  const btn = document.getElementById('send-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="blink">⏳</span>';
+  const method = document.getElementById('pg-method').value;
+  const url = buildReqUrl();
+  const headers = buildHeaders();
+  const rawBody = document.getElementById('pg-body').value.trim();
+
+  document.getElementById('net-viz').style.display = 'flex';
+  document.getElementById('resp-area').style.display = 'none';
+  await animateNet();
+
+  const t0 = Date.now();
+  let status = null, text = '', data = null;
+  try {
+    const opts = { method, headers };
+    if (method === 'POST' && rawBody) {
+      opts.body = rawBody;
+      opts.headers['Content-Type'] = opts.headers['Content-Type'] || 'application/json';
+    }
+    const res = await fetch(url, opts);
+    status = res.status;
+    text = await res.text();
+    try { data = JSON.parse(text); } catch(e) {}
+  } catch(e) { status = 0; text = 'Network error: ' + e.message; }
+
+  const ms = Date.now() - t0;
+
+  document.getElementById('resp-area').style.display = 'block';
+  const badge = document.getElementById('resp-badge');
+  badge.textContent = status === 0 ? 'Error' : status + ' ' + stText(status);
+  badge.className = 'status-badge ' + (status >= 200 && status < 300 ? 'sb-2xx' : status === 0 ? 'sb-err' : 'sb-4xx');
+  document.getElementById('resp-time').textContent = ms + 'ms';
+  document.getElementById('resp-size').textContent = text.length + ' bytes';
+
+  const bodyEl = document.getElementById('resp-body');
+  bodyEl.innerHTML = data !== null ? hlJson(JSON.stringify(data, null, 2)) : escHtml(text);
+
+  genCode(method, url, headers, rawBody);
+  btn.disabled = false; btn.innerHTML = '&#9654; Send';
+}
+
+function stText(c) {
+  return {200:'OK',201:'Created',204:'No Content',301:'Moved',400:'Bad Request',401:'Unauthorized',403:'Forbidden',404:'Not Found',429:'Too Many Requests',500:'Server Error',503:'Unavailable'}[c] || '';
+}
+
+function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function hlJson(json) {
+  return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function(m) {
+    if (/^"/.test(m)) return /:$/.test(m) ? '<span class="jk">'+escHtml(m)+'</span>' : '<span class="js">'+escHtml(m)+'</span>';
+    if (/true|false/.test(m)) return '<span class="jb">'+m+'</span>';
+    if (/null/.test(m)) return '<span class="jnull">'+m+'</span>';
+    return '<span class="jn">'+m+'</span>';
+  });
+}
+
+function genCode(method, url, headers, body) {
+  var base = url.split('?')[0];
+  var qs = url.includes('?') ? url.split('?')[1] : '';
+  var params = {};
+  if (qs) qs.split('&').forEach(function(p) { var kv=p.split('='); if(kv[0]) params[decodeURIComponent(kv[0])]=decodeURIComponent(kv[1]||''); });
+
+  var hkeys = Object.keys(headers).filter(function(k){ return k !== 'Content-Type' || method === 'POST'; });
+  var lines = [];
+  lines.push('<span class="imp">import</span> <span class="var">requests</span>\n');
+  if (Object.keys(params).length) {
+    var pe = Object.entries(params).map(function(e){ return '    <span class="str">"'+escHtml(e[0])+'"</span>: <span class="str">"'+escHtml(e[1])+'"</span>'; }).join(',\n');
+    lines.push('<span class="var">params</span> = {\n'+pe+'\n}\n');
+  }
+  if (hkeys.length) {
+    var he = hkeys.map(function(k){ return '    <span class="str">"'+escHtml(k)+'"</span>: <span class="str">"'+escHtml(headers[k])+'"</span>'; }).join(',\n');
+    lines.push('<span class="var">headers</span> = {\n'+he+'\n}\n');
+  }
+  var call = '<span class="var">response</span> = <span class="var">requests</span>.<span class="fn">'+method.toLowerCase()+'</span>(\n    <span class="str">"'+escHtml(base)+'"</span>';
+  if (Object.keys(params).length) call += ',\n    <span class="var">params</span>=<span class="var">params</span>';
+  if (hkeys.length) call += ',\n    <span class="var">headers</span>=<span class="var">headers</span>';
+  if (method === 'POST' && body) call += ',\n    <span class="var">json</span>=<span class="var">payload</span>';
+  call += ',\n    <span class="var">timeout</span>=<span class="num">10</span>\n)';
+  lines.push(call);
+  lines.push('\n<span class="fn">print</span>(<span class="var">response</span>.<span class="var">status_code</span>)');
+  lines.push('\n<span class="fn">print</span>(<span class="var">response</span>.<span class="fn">json</span>())');
+  document.getElementById('gen-code').innerHTML = lines.join('\n');
+}
+
+// ── JSON EXPLORER ──────────────────────────────────────────────────────
+var scenarios = {
+  user: {
+    data: { id: 1, name: "Priya Sharma", email: "priya@example.com", age: 28, active: true, address: { city: "Bangalore", country: "India" } },
+    code: 'data["name"]              # "Priya Sharma"\ndata["age"]               # 28\ndata["active"]            # True\ndata["address"]["city"]   # "Bangalore"',
+    hint: '["address"]["city"]'
+  },
+  posts: {
+    data: [{ id:1, title:"Learning Python", userId:1 }, { id:2, title:"APIs are fun", userId:1 }, { id:3, title:"JSON is easy", userId:2 }],
+    code: 'data[0]                    # first post\ndata[0]["title"]           # "Learning Python"\nlen(data)                  # 3\n[p["title"] for p in data] # all titles',
+    hint: '[0]["title"]'
+  },
+  weather: {
+    data: { city:"Mumbai", temp:34, unit:"C", humidity:78, forecast:["Sunny","Cloudy","Rain"] },
+    code: 'data["temp"]               # 34\ndata["city"]               # "Mumbai"\ndata["forecast"]           # list\ndata["forecast"][0]        # "Sunny"',
+    hint: '["forecast"][0]'
+  },
+  nested: {
+    data: { company:"TechCorp", employees:[{name:"Bob",role:"Engineer",skills:["Python","APIs"]},{name:"Carol",role:"Designer",skills:["Figma","CSS"]}]},
+    code: 'data["company"]                      # "TechCorp"\ndata["employees"][0]["name"]         # "Bob"\ndata["employees"][0]["skills"][0]    # "Python"',
+    hint: '["employees"][0]["skills"][0]'
+  }
+};
+
+var curScenario = 'user';
+
+function loadScenario(key) {
+  curScenario = key;
+  document.querySelectorAll('.je-btn').forEach(function(b,i){ b.classList.toggle('active', ['user','posts','weather','nested'][i]===key); });
+  var s = scenarios[key];
+  document.getElementById('je-raw').innerHTML = hlJson(JSON.stringify(s.data, null, 2));
+  document.getElementById('je-code').textContent = s.code;
+  document.getElementById('je-key').placeholder = s.hint;
+  document.getElementById('je-output').textContent = 'Enter a path above and click Run\u2026';
+  document.getElementById('je-output').style.color = 'var(--text-muted)';
+}
+
+function runJeAccess() {
+  var input = document.getElementById('je-key').value.trim();
+  var s = scenarios[curScenario];
+  var out = document.getElementById('je-output');
+  if (!input) { out.textContent = 'Enter a key path first.'; return; }
+  try {
+    var result = Function('"use strict"; var data = '+JSON.stringify(s.data)+'; return data'+input)();
+    out.innerHTML = hlJson(JSON.stringify(result, null, 2));
+    out.style.color = 'var(--text)';
+  } catch(e) {
+    out.innerHTML = '<span style="color:var(--red)">Error: '+escHtml(e.message)+'</span>\n\nHint: try '+escHtml(s.hint);
+  }
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────
+loadScenario('user');
+loadEx('get-single');
+</script>
+</body>
+</html>
